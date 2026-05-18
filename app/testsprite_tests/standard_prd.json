@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "project": "The Enforcer - Elite English Curriculum",
+    "date": "2025-12-30",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "The Enforcer is a high-performance, AI-integrated English language learning platform designed to take users from absolute beginner (A0) to mastery (C2) using a science-backed curriculum, advanced phonetics training, rigorous drilling techniques, and immersive environment protocols.",
+  "core_goals": [
+    "Deliver a comprehensive English learning curriculum from A0 to C2 levels with clear progression.",
+    "Integrate AI-powered adaptive quizzes, drills, and feedback for personalized learning.",
+    "Facilitate user immersion with digital environment switching and enforced study protocols.",
+    "Provide advanced phonetic training to refine pronunciation to near-native levels.",
+    "Enable real-time user assessment via rubrics aligned to CEFR and ILR standards.",
+    "Support admin management of curriculum, users, and content through an admin panel."
+  ],
+  "key_features": [
+    "Multi-level learning Dashboard featuring stats, streak tracking, and modules (Acquire, Forge, Perform).",
+    "Admin Panel for managing curriculum volumes, chapters, lessons, and user data.",
+    "Curriculum Management system with version control and sortable lessons/chapters.",
+    "AI Generators to create drills and quizzes dynamically based on user errors and curriculum needs.",
+    "Firebase-based user Authentication and session management.",
+    "Integrated API routes for data cleanup, performance analysis, and user feedback.",
+    "Comprehensive drilling system including pattern drills, substitution drills, transformation drills, backward build-up, expansion drills, chain drills, minimal pairs, shadowing, and error correction drills.",
+    "Advanced phonetics training module covering IPA, voice onset time, prosody, connected speech, and minimal pairs exercises.",
+    "Immersion Protocol to digitally reconfigure user environment for immersive English use.",
+    "Official rubrics for objective evaluation of speaking and writing tied to CEFR and ILR frameworks.",
+    "Gamification system with badges, streaks, points, and milestone achievements to motivate consistent progress."
+  ],
+  "user_flow_summary": [
+    "User registers and logs in via Firebase Authentication.",
+    "User accesses Dashboard to track learning modules and performance metrics.",
+    "Starts with ACQUIRE module: consuming comprehensible input with AI-assisted extraction of useful chunks.",
+    "Moves to FORGE module: intensive drilling focused on user errors identified through AI assessment and error bank.",
+    "Engages in PERFORM module: time-pressured speaking and writing tasks with real-time AI correction and feedback.",
+    "Users can view detailed phonetics lessons and practice drills to improve pronunciation and listening skills.",
+    "Periodic self-assessment using CEFR/ILR rubrics guides progress and gating to unlock advanced levels.",
+    "Administrators use the Admin Panel to update curriculum, manage users, and trigger AI-driven content generation for drills/quizzes.",
+    "System tracks all metrics, error patterns, and user progress to adapt the learning path and enforce study focus sessions."
+  ],
+  "validation_criteria": [
+    "Users can complete drills and quizzes with real-time AI feedback and retries.",
+    "System correctly tracks and displays user statistics including streaks, WPM, error rates, and mastery scores.",
+    "Curriculum updates made by admins reflect immediately and properly version content.",
+    "AI-generated drills and quizzes correspond accurately to user errors and curriculum objectives.",
+    "User pronunciation improves measurable via minimal pairs and phonetic assessments over time.",
+    "Immersion protocol checklists successfully guide users to switch their digital environment to English.",
+    "Self-assessment rubrics closely align with external CEFR and ILR standards validating internal scoring.",
+    "Gamification rewards (badges, points, streaks) are awarded based on logged user activity and achievements.",
+    "API endpoints for admin tasks and analytics operate reliably with expected data consistency.",
+    "The entire learning flow—from input to output—is seamless, coherent, and adaptive to user level and performance."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Firebase",
+      "Google Generative AI",
+      "Zustand",
+      "React Query",
+      "dnd-kit"
+    ],
+    "features": [
+      {
+        "name": "Dashboard",
+        "description": "User dashboard with stats, streak tracking, and learning modules (Acquire, Forge, Perform).",
+        "files": [
+          "src/app/(dashboard)/layout.tsx",
+          "src/app/(dashboard)/acquire/page.tsx",
+          "src/app/(dashboard)/forge/page.tsx",
+          "src/app/(dashboard)/perform/page.tsx",
+          "src/components/dashboard/stats-overview.tsx",
+          "src/components/dashboard/streak-tracker.tsx",
+          "src/components/dashboard/srs-flashcards.tsx",
+          "src/components/dashboard/error-bank.tsx"
+        ]
+      },
+      {
+        "name": "Admin Panel",
+        "description": "Admin interface for managing curriculum, users, and content.",
+        "files": [
+          "src/app/admin/layout.tsx",
+          "src/app/admin/page.tsx",
+          "src/app/admin/curriculum/page.tsx",
+          "src/app/admin/users/page.tsx",
+          "src/components/admin/admin-sidebar.tsx",
+          "src/components/admin/data-table.tsx"
+        ]
+      },
+      {
+        "name": "Curriculum Management",
+        "description": "Management of Volumes, Chapters, and Lessons.",
+        "files": [
+          "src/app/admin/curriculum/volumes/[volumeId]/page.tsx",
+          "src/app/admin/curriculum/chapters/[chapterId]/page.tsx",
+          "src/app/admin/curriculum/lessons/[lessonId]/page.tsx",
+          "src/components/admin/sortable-chapter-card.tsx",
+          "src/components/admin/sortable-lesson-card.tsx"
+        ]
+      },
+      {
+        "name": "AI Generators",
+        "description": "AI-powered generation of drills and quizzes.",
+        "files": [
+          "src/components/admin/drill-ai-generator.tsx",
+          "src/components/admin/quiz-ai-generator.tsx",
+          "src/app/api/admin/generate-drill/route.ts",
+          "src/app/api/admin/generate-quiz/route.ts",
+          "src/lib/ai/gemini.ts"
+        ]
+      },
+      {
+        "name": "Authentication",
+        "description": "User authentication using Firebase.",
+        "files": [
+          "src/lib/firebase/auth.tsx",
+          "src/lib/firebase/config.ts"
+        ]
+      },
+      {
+        "name": "API Routes",
+        "description": "Backend API routes for admin tasks and data processing.",
+        "files": [
+          "src/app/api/admin/cleanup-data/route.ts",
+          "src/app/api/analyze-performance/route.ts",
+          "src/app/api/feedback/route.ts"
+        ]
+      }
+    ]
+  }
+}

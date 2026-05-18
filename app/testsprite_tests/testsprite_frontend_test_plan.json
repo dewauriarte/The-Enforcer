@@ -1,0 +1,445 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration and Firebase Authentication Success",
+    "description": "Verify that a new user can successfully register and log in using Firebase Authentication.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration page."
+      },
+      {
+        "type": "action",
+        "description": "Input valid registration details (email, password, username)."
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that registration is successful and user is logged in."
+      },
+      {
+        "type": "action",
+        "description": "Log out of the account."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input the registered email and password."
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm successful login and redirection to Dashboard."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Login Failure with Invalid Credentials",
+    "description": "Verify that login fails when incorrect email or password are provided.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input an invalid email or password combination."
+      },
+      {
+        "type": "action",
+        "description": "Click the login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Check for error message indicating authentication failure."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure user remains on the login page."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Dashboard Displays User Stats and Learning Modules Correctly",
+    "description": "Verify that upon successful login, the Dashboard displays user statistics, streak tracking, and modules Acquire, Forge, and Perform.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as an existing user."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that Dashboard page loads without errors."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that user stats (e.g. streaks, points) are displayed."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify presence of Acquire, Forge, and Perform modules with correct labels."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that user progress indicators are updated and reflect current progress accurately."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "AI-Powered Drill Generation Based on User Errors",
+    "description": "Verify that the AI Generators dynamically create drills tailored to user error patterns correctly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as a user with known tracked errors in the error bank."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the Forge module for drilling."
+      },
+      {
+        "type": "action",
+        "description": "Trigger AI Generator to create drills based on error bank data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that generated drills address specific user errors."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm drills conform to curriculum objectives for the user level."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Complete Drills with Real-Time AI Feedback and Retry Support",
+    "description": "Ensure users can complete various drill types and receive immediate AI-generated feedback with options to retry.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select a drill from available drilling system such as pattern drill or minimal pairs."
+      },
+      {
+        "type": "action",
+        "description": "Complete the drill activity providing answers or spoken input."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time AI feedback is presented immediately after completion."
+      },
+      {
+        "type": "action",
+        "description": "Choose to retry the drill if feedback indicates errors."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that retry flow functions and feedback updates accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Advanced Phonetics Training Module Accessibility and Functionality",
+    "description": "Verify users can access phonetics lessons and perform exercises covering IPA, voice onset time, prosody, connected speech, and minimal pairs.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to the phonetics training section."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that all listed phonetics topics are available for study."
+      },
+      {
+        "type": "action",
+        "description": "Complete exercises, such as minimal pairs and connected speech practice."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that practice exercises provide correct guidance and feedback."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Immersion Protocol Guidance and Digital Environment Switching",
+    "description": "Verify that the immersion protocol checklists effectively guide users to switch digital environments to English.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and access Immersion Protocol section."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify presence of checklists for digital environment reconfiguration."
+      },
+      {
+        "type": "action",
+        "description": "Follow checklist steps to switch system language, keyboard input, and app settings to English."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm system acknowledges completion of immersion steps."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Admin Panel: Curriculum Management with Version Control",
+    "description": "Validate that admins can create, update, sort, and version control curriculum volumes, chapters, and lessons.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin user."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Admin Panel > Curriculum section."
+      },
+      {
+        "type": "action",
+        "description": "Create a new volume with chapters and lessons."
+      },
+      {
+        "type": "action",
+        "description": "Reorder chapters and lessons using sortable interfaces."
+      },
+      {
+        "type": "action",
+        "description": "Make edits to lesson content and save changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that changes are saved with proper version increments."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm updated curriculum is immediately reflected on user side."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Real-Time User Assessment with CEFR and ILR Rubrics",
+    "description": "Verify system performs real-time speaking and writing assessments aligned with CEFR and ILR standards and provides gating for level unlocking.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Complete a PERFORM module task involving speaking or writing."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that real-time AI evaluates task using official rubrics."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that assessment results are displayed with detailed feedback."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm gating logic unlocks subsequent levels only if criteria are met."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Gamification Rewards Are Awarded Correctly",
+    "description": "Verify that badges, streaks, points, and milestone achievements are correctly awarded based on user activity logs.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Complete multiple study sessions, drills, and assessments consecutively."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify streaks are incremented and displayed correctly."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm badges and milestone achievements unlock per activity milestones."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that point tallies update according to completed activities."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "API Routes for Admin Tasks and Analytics Operate Reliably",
+    "description": "Verify backend API endpoints for data cleanup, performance analysis, and user feedback function correctly and maintain data integrity.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger API call for data cleanup via admin interface or direct route."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm successful completion with expected data changes."
+      },
+      {
+        "type": "action",
+        "description": "Invoke performance analysis API for a user."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the returned analytics data is accurate and complete."
+      },
+      {
+        "type": "action",
+        "description": "Submit user feedback through application form."
+      },
+      {
+        "type": "assertion",
+        "description": "Check API accepts feedback and stores it consistently."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Curriculum Update Reflects Immediately for Users",
+    "description": "Verify that changes made by admins to curriculum content immediately affect the learning content visible to users.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Admin edits a lesson or chapter content and saves changes with new version."
+      },
+      {
+        "type": "action",
+        "description": "User refreshes their curriculum page or accesses that lesson."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm updated content is shown without delay or caching issues."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no syncing or version conflict errors occur."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Error Handling for AI-Generated Drill/Quiz Failures",
+    "description": "Test system behavior when AI drill or quiz generation encounters errors or returns incomplete data.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger AI generation for a drill or quiz with invalid or insufficient input data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system handles the failure gracefully with user-friendly error messages."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm no partial or corrupted drills/quizzes are presented."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to retry generation after correcting inputs."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify successful generation on retry."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "User Progression from A0 to C2 Levels Follows Curriculum and Gating",
+    "description": "Ensure that users progress through levels from A0 to C2 following curriculum sequences and gating enforced by rubric assessments.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Complete all required activities in a given level."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that unlocking to next level occurs only if rubric assessment thresholds are met."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to access advanced-level content prior to unlocking."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access is denied or redirect with explanation."
+      },
+      {
+        "type": "action",
+        "description": "Repeat assessments until passing threshold is achieved."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that next level unlock is given promptly afterwards."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Comprehensive Drilling System Covers All Drill Types",
+    "description": "Verify that all types of drills (pattern, substitution, transformation, backward build-up, expansion, chain, minimal pairs, shadowing, error correction) are available and function as expected.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the drilling system interface."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify presence of all listed drill types in the selection."
+      },
+      {
+        "type": "action",
+        "description": "Select each drill type one by one and complete a sample activity."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm drills provide appropriate prompts, data, and feedback."
+      }
+    ]
+  }
+]

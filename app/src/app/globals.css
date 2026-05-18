@@ -1,0 +1,1202 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Terminal Colors */
+  --color-terminal-cyan: var(--terminal-cyan);
+  --color-terminal-red: var(--terminal-red);
+  --color-terminal-green: var(--terminal-green);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.1 0 0);
+  /* Deep black/zinc-950 for light mode too if we force dark */
+  --foreground: oklch(0.985 0 0);
+
+  /* Terminal Palette */
+  --terminal-cyan: #00f3ff;
+  --terminal-red: #ff0033;
+  --terminal-green: #00ff41;
+
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--terminal-cyan);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: var(--terminal-cyan);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: var(--terminal-cyan);
+  --destructive: var(--terminal-red);
+  --border: oklch(0.25 0 0);
+  --input: oklch(0.25 0 0);
+  --ring: var(--terminal-cyan);
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--terminal-cyan);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: var(--terminal-cyan);
+  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-ring: var(--terminal-cyan);
+}
+
+.dark {
+  /* Inherit from root or explicitly set to ensure dark theme always matches the terminal aesthetic */
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--terminal-cyan);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: var(--terminal-cyan);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: var(--terminal-cyan);
+  --destructive: var(--terminal-red);
+  --border: oklch(0.25 0 0);
+  --input: oklch(0.25 0 0);
+  --ring: var(--terminal-cyan);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--terminal-cyan);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: var(--terminal-cyan);
+  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-ring: var(--terminal-cyan);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted/50 rounded-full transition-colors;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+/* Safe area utilities for mobile devices (notches, gesture bars) */
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0);
+  }
+
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0);
+  }
+
+  .min-h-screen-safe {
+    min-height: 100dvh;
+  }
+
+  .h-screen-safe {
+    height: 100dvh;
+  }
+}
+
+/* Tiptap Editor Styles */
+@layer components {
+  /* Gap cursor - shows a blinking cursor line between block elements */
+  .ProseMirror-gapcursor {
+    position: relative;
+    padding: 6px 0;
+  }
+
+  .ProseMirror-gapcursor:after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--terminal-cyan);
+    box-shadow: 0 0 6px rgba(0, 243, 255, 0.4);
+    animation: ProseMirror-cursor-blink 1.1s steps(2, start) infinite;
+    border-radius: 1px;
+  }
+
+  @keyframes ProseMirror-cursor-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  /* Block gap inserter — clickable zone between adjacent block nodes */
+  /* When hovering between two blocks, show a visual hint that text can be inserted */
+  .ProseMirror > [data-drag-handle] + [data-drag-handle],
+  .ProseMirror > .tableWrapper + [data-drag-handle],
+  .ProseMirror > [data-drag-handle] + .tableWrapper {
+    margin-top: 4px;
+  }
+
+  /* Make block node boundaries more forgiving for cursor placement */
+  .ProseMirror > * + * {
+    margin-top: 0.25em;
+  }
+
+  /* Ensure node views have adequate spacing for cursor placement */
+  .ProseMirror [data-node-view-wrapper] {
+    margin: 0.5rem 0;
+  }
+
+  /* ── Inline Links — must be visually distinct from text ── */
+  .ProseMirror a {
+    color: var(--terminal-cyan);
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 243, 255, 0.4);
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .ProseMirror a:hover {
+    text-decoration-color: var(--terminal-cyan);
+    background: rgba(0, 243, 255, 0.08);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ── Typography — proper spacing between elements ── */
+  .ProseMirror {
+    line-height: 1.7;
+  }
+
+  .ProseMirror p {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  .ProseMirror p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Headings */
+  .ProseMirror h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--terminal-cyan);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+    padding-bottom: 0.375rem;
+  }
+
+  .ProseMirror h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--terminal-cyan);
+    margin-top: 1.25rem;
+    margin-bottom: 0.625rem;
+    line-height: 1.3;
+  }
+
+  .ProseMirror h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: oklch(0.85 0 0);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .ProseMirror h4,
+  .ProseMirror h5,
+  .ProseMirror h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: oklch(0.8 0 0);
+    margin-top: 0.875rem;
+    margin-bottom: 0.375rem;
+    line-height: 1.4;
+  }
+
+  /* First heading in doc — no top margin */
+  .ProseMirror > h1:first-child,
+  .ProseMirror > h2:first-child,
+  .ProseMirror > h3:first-child {
+    margin-top: 0;
+  }
+
+  /* Lists */
+  .ProseMirror ul,
+  .ProseMirror ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ProseMirror li {
+    margin-bottom: 0.125rem;
+  }
+
+  .ProseMirror li::marker {
+    color: var(--terminal-cyan);
+  }
+
+  /* Blockquote */
+  .ProseMirror blockquote {
+    border-left: 3px solid var(--terminal-cyan);
+    background: rgba(0, 243, 255, 0.03);
+    padding: 0.5rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 0.25rem 0.25rem 0;
+  }
+
+  .ProseMirror blockquote p {
+    color: oklch(0.7 0 0);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  /* Horizontal rule */
+  .ProseMirror hr {
+    border: none;
+    border-top: 1px solid oklch(0.25 0 0);
+    margin: 1.25rem 0;
+  }
+
+  /* Placeholder text */
+  .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    color: oklch(0.4 0 0);
+    pointer-events: none;
+    height: 0;
+    font-style: italic;
+  }
+
+  /* Empty editor state placeholder */
+  .ProseMirror.is-editor-empty::before {
+    content: attr(data-placeholder);
+    color: oklch(0.4 0 0);
+    pointer-events: none;
+    position: absolute;
+    font-style: italic;
+  }
+
+  /* Dropcursor (when dragging items) */
+  .ProseMirror-dropcursor {
+    border-left: 2px solid var(--terminal-cyan);
+  }
+
+  /* Drag handle styling */
+  [data-drag-handle] {
+    cursor: grab;
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+  }
+
+  [data-drag-handle]:hover {
+    opacity: 1;
+  }
+
+  [data-drag-handle]:active {
+    cursor: grabbing;
+  }
+
+  /* Dragging state - applied to elements being dragged */
+  .ProseMirror-hideselection [data-drag-handle] {
+    opacity: 0.3;
+  }
+
+  /* Selected node styling */
+  .ProseMirror-selectednode {
+    outline: 2px solid var(--terminal-cyan);
+    outline-offset: 2px;
+  }
+
+  /* Table selection styling */
+  .ProseMirror .tableWrapper {
+    overflow-x: auto;
+  }
+
+  .ProseMirror table .selectedCell:after {
+    background: rgba(0, 243, 255, 0.1);
+    content: "";
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+  }
+
+  .ProseMirror table .selectedCell {
+    position: relative;
+  }
+
+  /* Ensure images are clickable/selectable */
+  .ProseMirror img {
+    cursor: default;
+    display: block;
+  }
+
+  .ProseMirror img.ProseMirror-selectednode {
+    outline: 3px solid var(--terminal-cyan);
+    outline-offset: 3px;
+  }
+
+  /* Table improvements */
+  .ProseMirror table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+
+  .ProseMirror td,
+  .ProseMirror th {
+    min-width: 100px;
+    border: 1px solid oklch(0.3 0 0);
+    padding: 8px 12px;
+    vertical-align: top;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .ProseMirror th {
+    font-weight: bold;
+    text-align: left;
+    background-color: oklch(0.15 0 0);
+  }
+
+  .ProseMirror td {
+    background-color: oklch(0.12 0 0);
+  }
+
+  /* Column resize handle */
+  .ProseMirror .column-resize-handle {
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: -2px;
+    width: 4px;
+    background-color: var(--terminal-cyan);
+    pointer-events: none;
+  }
+
+  .ProseMirror.resize-cursor {
+    cursor: col-resize;
+  }
+
+  /* Table row hover effect */
+  .ProseMirror tr:hover td {
+    background-color: oklch(0.15 0 0);
+  }
+
+  .ProseMirror tr:hover th {
+    background-color: oklch(0.18 0 0);
+  }
+
+  /* Table wrapper styling */
+  .ProseMirror .tableWrapper {
+    position: relative;
+    margin: 1rem 0;
+    padding-right: 2rem;
+    padding-bottom: 1.5rem;
+    overflow-x: auto;
+  }
+
+  /* Selected table outline */
+  .ProseMirror .tableWrapper:focus-within table {
+    outline: 2px solid var(--terminal-cyan);
+    outline-offset: 2px;
+  }
+
+  /* ── Task List ── */
+  .ProseMirror ul[data-type="taskList"] {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+  }
+
+  .ProseMirror li[data-type="taskItem"] {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: background-color 0.1s ease;
+  }
+
+  .ProseMirror li[data-type="taskItem"]:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .ProseMirror li[data-type="taskItem"] > label {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .ProseMirror li[data-type="taskItem"] > label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid oklch(0.4 0 0);
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .ProseMirror li[data-type="taskItem"] > label input[type="checkbox"]:hover {
+    border-color: var(--terminal-cyan);
+    box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.1);
+  }
+
+  .ProseMirror li[data-type="taskItem"] > label input[type="checkbox"]:checked {
+    background: var(--terminal-cyan);
+    border-color: var(--terminal-cyan);
+  }
+
+  .ProseMirror li[data-type="taskItem"] > label input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 0px;
+    width: 5px;
+    height: 9px;
+    border: solid oklch(0.1 0 0);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  /* Checked items — muted text with strikethrough */
+  .ProseMirror li[data-type="taskItem"][data-checked="true"] > div {
+    text-decoration: line-through;
+    opacity: 0.5;
+    color: oklch(0.5 0 0);
+  }
+
+  /* Task item content area */
+  .ProseMirror li[data-type="taskItem"] > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ProseMirror li[data-type="taskItem"] > div p {
+    margin: 0;
+  }
+
+  /* Nested task lists */
+  .ProseMirror li[data-type="taskItem"] ul[data-type="taskList"] {
+    margin-top: 0.25rem;
+    margin-left: 0.5rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid oklch(0.25 0 0);
+  }
+}
+
+/* 
+ * Text color support - CRITICAL: Must be outside @layer components 
+ * to have higher specificity than Tailwind prose defaults.
+ * Tiptap Color extension adds inline style="color: #xxx" to spans.
+ */
+
+/* Specific colors - override prose defaults everywhere including inside strong/em */
+.ProseMirror span[style*="color: #00f3ff"],
+.ProseMirror strong span[style*="color: #00f3ff"],
+.ProseMirror em span[style*="color: #00f3ff"],
+.ProseMirror span[style*="color: #00f3ff"] strong,
+.ProseMirror span[style*="color: #00f3ff"] em { color: #00f3ff !important; }
+
+.ProseMirror span[style*="color: #00ff41"],
+.ProseMirror strong span[style*="color: #00ff41"],
+.ProseMirror em span[style*="color: #00ff41"],
+.ProseMirror span[style*="color: #00ff41"] strong,
+.ProseMirror span[style*="color: #00ff41"] em { color: #00ff41 !important; }
+
+.ProseMirror span[style*="color: #ff0033"],
+.ProseMirror strong span[style*="color: #ff0033"],
+.ProseMirror em span[style*="color: #ff0033"],
+.ProseMirror span[style*="color: #ff0033"] strong,
+.ProseMirror span[style*="color: #ff0033"] em { color: #ff0033 !important; }
+
+.ProseMirror span[style*="color: #ffff00"],
+.ProseMirror strong span[style*="color: #ffff00"],
+.ProseMirror em span[style*="color: #ffff00"],
+.ProseMirror span[style*="color: #ffff00"] strong,
+.ProseMirror span[style*="color: #ffff00"] em { color: #ffff00 !important; }
+
+.ProseMirror span[style*="color: #ff9500"],
+.ProseMirror strong span[style*="color: #ff9500"],
+.ProseMirror em span[style*="color: #ff9500"],
+.ProseMirror span[style*="color: #ff9500"] strong,
+.ProseMirror span[style*="color: #ff9500"] em { color: #ff9500 !important; }
+
+.ProseMirror span[style*="color: #ff69b4"],
+.ProseMirror strong span[style*="color: #ff69b4"],
+.ProseMirror em span[style*="color: #ff69b4"],
+.ProseMirror span[style*="color: #ff69b4"] strong,
+.ProseMirror span[style*="color: #ff69b4"] em { color: #ff69b4 !important; }
+
+.ProseMirror span[style*="color: #a855f7"],
+.ProseMirror strong span[style*="color: #a855f7"],
+.ProseMirror em span[style*="color: #a855f7"],
+.ProseMirror span[style*="color: #a855f7"] strong,
+.ProseMirror span[style*="color: #a855f7"] em { color: #a855f7 !important; }
+
+.ProseMirror span[style*="color: #3b82f6"],
+.ProseMirror strong span[style*="color: #3b82f6"],
+.ProseMirror em span[style*="color: #3b82f6"],
+.ProseMirror span[style*="color: #3b82f6"] strong,
+.ProseMirror span[style*="color: #3b82f6"] em { color: #3b82f6 !important; }
+
+.ProseMirror span[style*="color: #ffffff"],
+.ProseMirror strong span[style*="color: #ffffff"],
+.ProseMirror em span[style*="color: #ffffff"],
+.ProseMirror span[style*="color: #ffffff"] strong,
+.ProseMirror span[style*="color: #ffffff"] em { color: #ffffff !important; }
+
+.ProseMirror span[style*="color: #9ca3af"],
+.ProseMirror strong span[style*="color: #9ca3af"],
+.ProseMirror em span[style*="color: #9ca3af"],
+.ProseMirror span[style*="color: #9ca3af"] strong,
+.ProseMirror span[style*="color: #9ca3af"] em { color: #9ca3af !important; }
+
+/* Make strong/em inside colored spans inherit the color */
+.ProseMirror span[style*="color"] strong,
+.ProseMirror span[style*="color"] em,
+.ProseMirror span[style*="color"] code {
+  color: inherit !important;
+}
+
+/* Syntax Highlighting */
+.hljs-comment,
+.hljs-quote {
+  color: #71717a; /* zinc-500 */
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: #d946ef; /* fuchsia-500 */
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: #f43f5e; /* rose-500 */
+}
+
+.hljs-literal {
+  color: var(--terminal-cyan);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta-string {
+  color: #4ade80; /* green-400 */
+}
+
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: var(--terminal-cyan);
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: #facc15; /* yellow-400 */
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: #60a5fa; /* blue-400 */
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-link {
+  text-decoration: underline;
+}
+
+/* KaTeX Styles */
+@import "katex/dist/katex.min.css";
+
+/* ============================================
+ * HTML Content Renderer Styles (prose-terminal)
+ * Used for rendering TipTap HTML output in preview/recruit views
+ * ============================================ */
+
+.html-content {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--foreground);
+}
+
+/* Typography */
+.html-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--terminal-cyan);
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.html-content h1:first-child {
+  margin-top: 0;
+}
+
+.html-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--terminal-cyan);
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.html-content h2:first-child {
+  margin-top: 0;
+}
+
+.html-content h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--terminal-cyan);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.html-content h3:first-child {
+  margin-top: 0;
+}
+
+.html-content h4,
+.html-content h5,
+.html-content h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--terminal-cyan);
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.html-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+}
+
+.html-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Links */
+.html-content a {
+  color: var(--terminal-cyan);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.html-content a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* Bold & Italic */
+.html-content strong {
+  font-weight: 700;
+}
+
+.html-content em {
+  font-style: italic;
+}
+
+/* Underline and Strikethrough */
+.html-content u {
+  text-decoration: underline;
+}
+
+.html-content s {
+  text-decoration: line-through;
+}
+
+/* Lists */
+.html-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.html-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.html-content li {
+  margin-bottom: 0.25rem;
+}
+
+/* Task Lists */
+.html-content ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.html-content li[data-type="taskItem"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.html-content li[data-type="taskItem"] input[type="checkbox"] {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.html-content li[data-checked="true"] {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Blockquotes */
+.html-content blockquote {
+  border-left: 4px solid currentColor;
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  /* Default uncolored quotes will appear cyan due to inheriting body/editor defaults or fallback */
+}
+.html-content blockquote:not([style*="color"]) {
+  color: var(--terminal-cyan);
+}
+
+.html-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code */
+.html-content code:not(pre code) {
+  background-color: oklch(0.2 0 0);
+  color: var(--terminal-cyan);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+/* Code Blocks */
+.html-content pre {
+  background-color: oklch(0.12 0 0);
+  border: 1px solid oklch(0.25 0 0);
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.html-content pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: 0.8125rem;
+}
+
+/* Tables */
+.html-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.html-content th,
+.html-content td {
+  border: 1px solid oklch(0.3 0 0);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.html-content th {
+  background-color: oklch(0.15 0 0);
+  font-weight: 600;
+}
+
+.html-content td {
+  background-color: oklch(0.12 0 0);
+}
+
+.html-content tr:hover td {
+  background-color: oklch(0.15 0 0);
+}
+
+/* Horizontal Rule */
+.html-content hr {
+  border: none;
+  border-top: 1px solid oklch(0.3 0 0);
+  margin: 1.5rem 0;
+}
+
+/* Images */
+.html-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+  margin: 1rem 0;
+}
+
+/* YouTube & Video Embeds */
+.html-content [data-type="youtube"],
+.html-content [data-type="video"],
+.html-content .youtube-embed,
+.html-content .video-embed {
+  margin: 1rem 0;
+}
+
+.html-content iframe {
+  max-width: 100%;
+  border-radius: 0.375rem;
+}
+
+/* Audio Embeds */
+.html-content audio {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+/* Collapsible Sections */
+.html-content details {
+  background-color: oklch(0.15 0 0);
+  border: 1px solid oklch(0.25 0 0);
+  border-radius: 0.375rem;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.html-content summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--terminal-cyan);
+  background-color: oklch(0.12 0 0);
+}
+
+.html-content summary:hover {
+  background-color: oklch(0.18 0 0);
+}
+
+.html-content details[open] summary {
+  border-bottom: 1px solid oklch(0.25 0 0);
+}
+
+.html-content details > div,
+.html-content details > p {
+  padding: 1rem;
+}
+
+/* Math (KaTeX) */
+.html-content .katex {
+  font-size: 1.1em;
+}
+
+.html-content .math-block {
+  display: block;
+  text-align: center;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+/* Social Embeds */
+.html-content [data-type="twitter"],
+.html-content [data-type="instagram"],
+.html-content [data-type="tiktok"],
+.html-content [data-type="reddit"],
+.html-content [data-type="facebook"],
+.html-content [data-type="bluesky"],
+.html-content [data-type="threads"],
+.html-content [data-type="pinterest"] {
+  margin: 1rem 0;
+}
+
+/* Music Embeds */
+.html-content [data-type="spotify"],
+.html-content [data-type="soundcloud"],
+.html-content [data-type="youtubeMusic"] {
+  margin: 1rem 0;
+}
+
+/* Document & Resource Embeds */
+.html-content [data-type="document"],
+.html-content [data-type="resource"],
+.html-content [data-resource] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: oklch(0.15 0 0);
+  border: 1px solid oklch(0.25 0 0);
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.html-content [data-type="document"]::before,
+.html-content [data-type="resource"]::before,
+.html-content [data-resource]::before {
+  content: "🔗";
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.html-content [data-type="document"] a,
+.html-content [data-type="resource"] a,
+.html-content [data-resource] a {
+  color: var(--terminal-cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.8125rem;
+}
+
+.html-content [data-type="document"]:hover,
+.html-content [data-type="resource"]:hover,
+.html-content [data-resource]:hover {
+  background-color: oklch(0.18 0 0);
+  border-color: var(--terminal-cyan);
+  box-shadow: 0 0 0 1px rgba(0, 243, 255, 0.1);
+}
+
+/* Premium Collapsible Sections (Preview Mode) */
+.html-content details[data-type="collapsible-section"] {
+  @apply my-3 rounded-lg overflow-hidden ring-1 shadow-sm transition-all duration-200 text-zinc-300;
+}
+.html-content details[data-type="collapsible-section"] summary {
+  @apply flex items-center px-4 py-3 font-mono text-sm font-semibold cursor-pointer outline-none transition-colors border-b border-black/20;
+}
+.html-content details[data-type="collapsible-section"] summary::-webkit-details-marker {
+  display: none; /* Hide default browser arrow */
+}
+.html-content details[data-type="collapsible-section"] summary::before {
+  content: '▶\00A0';
+  @apply text-terminal-cyan transition-transform inline-block mr-2 text-xs opacity-70;
+}
+.html-content details[data-type="collapsible-section"][open] summary::before {
+  transform: rotate(90deg);
+}
+.html-content details[data-type="collapsible-section"] .collapsible-content {
+  @apply px-4 py-3 ml-3 border-l-2;
+}
+
+/* Collapsible Color Themes */
+/* Default (Transparent/Dark) */
+.html-content details[data-type="collapsible-section"][data-color="default"] { @apply bg-transparent ring-zinc-800; }
+.html-content details[data-type="collapsible-section"][data-color="default"] summary { @apply bg-zinc-800/40 hover:bg-zinc-800/60 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="default"][open] summary { @apply bg-zinc-800/70; }
+.html-content details[data-type="collapsible-section"][data-color="default"] .collapsible-content { @apply border-l-terminal-cyan/20; }
+
+/* Black */
+.html-content details[data-type="collapsible-section"][data-color="black"] { @apply bg-black ring-zinc-800; }
+.html-content details[data-type="collapsible-section"][data-color="black"] summary { @apply bg-black hover:bg-zinc-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="black"][open] summary { @apply bg-zinc-900; }
+.html-content details[data-type="collapsible-section"][data-color="black"] .collapsible-content { @apply border-l-zinc-700; }
+
+/* Zinc */
+.html-content details[data-type="collapsible-section"][data-color="zinc"] { @apply bg-zinc-900 ring-zinc-700; }
+.html-content details[data-type="collapsible-section"][data-color="zinc"] summary { @apply bg-zinc-900 hover:bg-zinc-800 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="zinc"][open] summary { @apply bg-zinc-800; }
+.html-content details[data-type="collapsible-section"][data-color="zinc"] .collapsible-content { @apply border-l-terminal-cyan/20; }
+
+/* Blue */
+.html-content details[data-type="collapsible-section"][data-color="blue"] { @apply bg-blue-950 ring-blue-600; }
+.html-content details[data-type="collapsible-section"][data-color="blue"] summary { @apply bg-blue-950 hover:bg-blue-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="blue"][open] summary { @apply bg-blue-900; }
+.html-content details[data-type="collapsible-section"][data-color="blue"] .collapsible-content { @apply border-l-blue-400/30; }
+
+/* Green */
+.html-content details[data-type="collapsible-section"][data-color="green"] { @apply bg-emerald-950 ring-emerald-600; }
+.html-content details[data-type="collapsible-section"][data-color="green"] summary { @apply bg-emerald-950 hover:bg-emerald-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="green"][open] summary { @apply bg-emerald-900; }
+.html-content details[data-type="collapsible-section"][data-color="green"] .collapsible-content { @apply border-l-emerald-400/30; }
+
+/* Red */
+.html-content details[data-type="collapsible-section"][data-color="red"] { @apply bg-rose-950 ring-rose-600; }
+.html-content details[data-type="collapsible-section"][data-color="red"] summary { @apply bg-rose-950 hover:bg-rose-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="red"][open] summary { @apply bg-rose-900; }
+.html-content details[data-type="collapsible-section"][data-color="red"] .collapsible-content { @apply border-l-rose-400/30; }
+
+/* Yellow */
+.html-content details[data-type="collapsible-section"][data-color="yellow"] { @apply bg-amber-950 ring-amber-600; }
+.html-content details[data-type="collapsible-section"][data-color="yellow"] summary { @apply bg-amber-950 hover:bg-amber-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="yellow"][open] summary { @apply bg-amber-900; }
+.html-content details[data-type="collapsible-section"][data-color="yellow"] .collapsible-content { @apply border-l-amber-400/30; }
+
+/* Purple */
+.html-content details[data-type="collapsible-section"][data-color="purple"] { @apply bg-purple-950 ring-purple-600; }
+.html-content details[data-type="collapsible-section"][data-color="purple"] summary { @apply bg-purple-950 hover:bg-purple-900 border-black/20; }
+.html-content details[data-type="collapsible-section"][data-color="purple"][open] summary { @apply bg-purple-900; }
+.html-content details[data-type="collapsible-section"][data-color="purple"] .collapsible-content { @apply border-l-purple-400/30; }
+
+
+/* Collapsible Title Text Colors */
+.html-content details[data-type="collapsible-section"][data-text-color="default"] summary { @apply !text-zinc-400; }
+.html-content details[data-type="collapsible-section"][data-text-color="default"][open] summary { @apply !text-zinc-50; }
+.html-content details[data-type="collapsible-section"][data-text-color="cyan"] summary { @apply !text-terminal-cyan !drop-shadow-[0_0_5px_rgba(0,243,255,0.4)]; }
+.html-content details[data-type="collapsible-section"][data-text-color="green"] summary { @apply !text-green-400 !drop-shadow-[0_0_5px_rgba(74,222,128,0.4)]; }
+.html-content details[data-type="collapsible-section"][data-text-color="yellow"] summary { @apply !text-yellow-400 !drop-shadow-[0_0_5px_rgba(250,204,21,0.4)]; }
+.html-content details[data-type="collapsible-section"][data-text-color="red"] summary { @apply !text-red-400 !drop-shadow-[0_0_5px_rgba(248,113,113,0.4)]; }
+.html-content details[data-type="collapsible-section"][data-text-color="purple"] summary { @apply !text-purple-400 !drop-shadow-[0_0_5px_rgba(192,132,252,0.4)]; }
+
+/* Links in preview */
+.html-content a {
+  color: var(--terminal-cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 243, 255, 0.4);
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.html-content a:hover {
+  text-decoration-color: var(--terminal-cyan);
+  background: rgba(0, 243, 255, 0.08);
+  opacity: 1;
+}
+
+/* Text Colors (matching editor colors) */
+.html-content span[style*="color: #000000"] { color: #000000 !important; }
+.html-content span[style*="color: #00f3ff"] { color: #00f3ff !important; }
+.html-content span[style*="color: #00ff41"] { color: #00ff41 !important; }
+.html-content span[style*="color: #ff0033"] { color: #ff0033 !important; }
+.html-content span[style*="color: #ffff00"] { color: #ffff00 !important; }
+.html-content span[style*="color: #ff9500"] { color: #ff9500 !important; }
+.html-content span[style*="color: #ff69b4"] { color: #ff69b4 !important; }
+.html-content span[style*="color: #a855f7"] { color: #a855f7 !important; }
+.html-content span[style*="color: #3b82f6"] { color: #3b82f6 !important; }
+.html-content span[style*="color: #ffffff"] { color: #ffffff !important; }
+.html-content span[style*="color: #9ca3af"] { color: #9ca3af !important; }
+
+/* Text Alignment */
+.html-content [style*="text-align: left"] { text-align: left; }
+.html-content [style*="text-align: center"] { text-align: center; }
+.html-content [style*="text-align: right"] { text-align: right; }
+.html-content [style*="text-align: justify"] { text-align: justify; }
